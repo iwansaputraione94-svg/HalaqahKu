@@ -1,2 +1,3 @@
-// URL Web App Google Apps Script HalaqahKu
-window.HALAQAHKU_APP_URL = "https://script.google.com/macros/s/AKfycbx6iCFhH_yb4aoZ9q5w6yhn95rgchEXlIR1CAW37ArIriqctqFuJwH87WZch2KZWDE/exec";
+// Ganti dengan URL Web App Google Apps Script milik Anda (akhiran /exec).
+// Contoh format: https://script.google.com/macros/s/DEPLOYMENT_ID/exec
+window.HALAQAHKU_APP_URL = "TEMPEL_URL_WEB_APP_APPS_SCRIPT_DI_SINI";
