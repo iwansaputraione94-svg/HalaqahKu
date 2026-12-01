@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14653d">
+  <meta name="description" content="Aplikasi pencatatan setoran tilawah dan tahfizh HalaqahKu.">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg" type="image/svg+xml">
+  <title>HalaqahKu</title>
+  <style>
+    *{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;font-family:system-ui,sans-serif;background:#f4f7f5}
+    #app{height:100dvh;display:flex;flex-direction:column}
+    header{height:48px;flex:0 0 48px;background:#14653d;color:white;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-weight:700}
+    #install{display:none;border:0;border-radius:8px;padding:7px 11px;background:white;color:#14653d;font-weight:700}
+    iframe{border:0;width:100%;height:calc(100dvh - 48px);background:white}
+    #notice{padding:18px;color:#244b36;text-align:center}
+  </style>
+</head>
+<body>
+  <div id="app">
+    <header><span>🌿 HalaqahKu</span><button id="install">Install</button></header>
+    <div id="notice">Memuat aplikasi HalaqahKu…</div>
+    <iframe id="appFrame" title="Aplikasi HalaqahKu" allow="clipboard-read; clipboard-write"></iframe>
+  </div>
+  <script src="./config.js"></script>
+  <script>
+    const frame = document.getElementById('appFrame');
+    const notice = document.getElementById('notice');
+    if (!window.HALAQAHKU_APP_URL || window.HALAQAHKU_APP_URL.includes('TEMPEL_URL')) {
+      notice.innerHTML = 'Atur <b>HALAQAHKU_APP_URL</b> di file <b>config.js</b> dengan URL deployment Google Apps Script yang berakhiran <b>/exec</b>.';
+      frame.style.display = 'none';
+    } else {
+      frame.src = window.HALAQAHKU_APP_URL;
+      frame.addEventListener('load', () => { notice.style.display = 'none'; });
+    }
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(console.error));
+    }
+    let installPrompt;
+    const installButton = document.getElementById('install');
+    window.addEventListener('beforeinstallprompt', (event) => {
+      event.preventDefault(); installPrompt = event; installButton.style.display = 'block';
+    });
+    installButton.addEventListener('click', async () => {
+      if (!installPrompt) return;
+      installPrompt.prompt(); await installPrompt.userChoice;
+      installPrompt = null; installButton.style.display = 'none';
+    });
+  </script>
+</body>
+</html>

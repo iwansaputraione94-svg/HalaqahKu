@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "HalaqahKu",
+  "short_name": "HalaqahKu",
+  "description": "Aplikasi pencatatan setoran tilawah dan tahfizh.",
+  "lang": "id-ID",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f7f5",
+  "theme_color": "#14653d",
+  "icons": [
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
